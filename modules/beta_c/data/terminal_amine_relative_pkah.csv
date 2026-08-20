@@ -1,0 +1,5 @@
+compound,stereoisomer,neutral_state,protonated_state,neutral_conformer_count,protonated_conformer_count,neutral_ensemble_g_hartree,protonated_ensemble_g_hartree,relative_deprotonation_delta_g_kcal_mol,relative_qm_pKaH,reference,reference_pKaH,temperature_K,method
+2,E,A2_E,A2H_E,2,4,-1581.049145534418,-1581.501882105271,-3.355323,7.7005,"N,N-dimethylethylamine",10.16,298.15,wB97XD/def2TZVP//wB97XD/def2SVP SMD(water)
+2,Z,A2_Z,A2H_Z,3,3,-1581.046476530123,-1581.500807542400,-2.354796,8.4339,"N,N-dimethylethylamine",10.16,298.15,wB97XD/def2TZVP//wB97XD/def2SVP SMD(water)
+6,E,B6_E,B6H_E,4,3,-1885.795882832360,-1886.245467727598,-5.333029,6.2509,"N,N-dimethylethylamine",10.16,298.15,wB97XD/def2TZVP//wB97XD/def2SVP SMD(water)
+6,Z,B6_Z,B6H_Z,3,4,-1885.793437620986,-1886.251410504969,-0.069487,10.1091,"N,N-dimethylethylamine",10.16,298.15,wB97XD/def2TZVP//wB97XD/def2SVP SMD(water)

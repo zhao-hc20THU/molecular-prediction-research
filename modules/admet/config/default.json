@@ -1,0 +1,127 @@
+{
+  "protocol_version": "1.0",
+  "data_roles": {
+    "expansionrx_train": {
+      "expected_records": 5326,
+      "allowed_for_fit": true,
+      "allowed_for_cv_and_screening": true,
+      "allowed_for_early_stopping": true
+    },
+    "expansionrx_validation": {
+      "expected_records": 2282,
+      "allowed_for_fit_before_freeze": false,
+      "allowed_for_cv_and_screening": false,
+      "allowed_for_early_stopping": false,
+      "allowed_for_noninferiority_validation": true,
+      "allowed_for_refit_after_freeze": true
+    },
+    "inhouse_test": {
+      "expected_records": 69,
+      "allowed_for_fit": false,
+      "allowed_for_selection": false,
+      "allowed_for_preprocessing": false,
+      "allowed_for_early_stopping": false,
+      "one_time_evaluation_only": true
+    }
+  },
+  "endpoints": {
+    "LogD": {
+      "transform": "identity",
+      "expected_inhouse_predictions": 69,
+      "expected_inhouse_labeled": 62
+    },
+    "KSOL": {
+      "expansionrx_transform": "log10_micromolar",
+      "inhouse_transform": "already_log10_micromolar",
+      "expected_inhouse_predictions": 69,
+      "expected_inhouse_labeled": 69
+    }
+  },
+  "snapshot": {
+    "pass_index": 1,
+    "expected_compute_structures": 7617,
+    "expected_model_records": 7608,
+    "official_train_ids_sha256": "dc6207014b4d7d6afb6e78ed9ae478bbe34c4174bce0f2d00eec2dcccf8105d2",
+    "official_validation_ids_sha256": "08b49ad11143d5378880dd7d7086f82a418a22abd482418e85c638453e1eb70c",
+    "model_compute_bridge_sha256": "166f4eaca4165ef85481e5c9f766ff9d46f8d9d080a38277e9ace1e06f72232f",
+    "inhouse_ids_sha256": "0acce047c019f147aded2f34c80a023293bd680f42492adf0d08a3e47268a678",
+    "soap_species": ["H", "C", "N", "O", "F", "S", "Cl", "Br", "I"],
+    "soap_dimension": 2664,
+    "e3fp_dimension": 1024
+  },
+  "features": {
+    "primary_families": ["RDKit", "RECON6", "E3FP", "SOAP", "QM"],
+    "auxiliary_baseline": "MORGAN",
+    "e3fp_minimum_frequency": 0.005,
+    "soap_pca_variance": 0.95,
+    "soap_pca_maximum_components": 256,
+    "soap_pca_solver": "randomized",
+    "soap_pca_random_state": 20260730,
+    "spearman_absolute_threshold": 0.9
+  },
+  "screening": {
+    "folds": 5,
+    "seeds": [20260730, 20260731, 20260732, 20260733, 20260734],
+    "permutation_repeats": 30,
+    "shadow_quantile": 0.95,
+    "bootstrap_repeats": 2000,
+    "noninferiority_mae_margin": 0.05
+  },
+  "xgboost": {
+    "objective": "reg:squarederror",
+    "device": "cuda",
+    "tree_method": "hist",
+    "n_estimators": 3000,
+    "learning_rate": 0.03,
+    "max_depth": 6,
+    "min_child_weight": 5,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "eval_metric": "mae",
+    "early_stopping_rounds": 100,
+    "n_jobs": 2
+  },
+  "chemprop": {
+    "version": "2.2.4",
+    "task_type": "regression",
+    "targets": ["LogD", "KSOL"],
+    "missing_target_policy": "masked_default",
+    "descriptor_scaling": "disabled_after_official_train_fitted_preprocessing",
+    "message_hidden_dim": 300,
+    "depth": 3,
+    "aggregation": "norm",
+    "ffn_hidden_dim": 300,
+    "ffn_num_layers": 1,
+    "dropout": 0.0,
+    "batch_size": 32,
+    "loss": "mae",
+    "epochs": 200,
+    "patience": 20,
+    "init_lr": 0.0001,
+    "max_lr": 0.001,
+    "final_lr": 0.0001,
+    "num_workers": 0
+  },
+  "final_variants": [
+    "xgboost_full",
+    "xgboost_reduced",
+    "chemprop_full",
+    "chemprop_reduced"
+  ],
+  "frozen_refit": {
+    "preprocessing_source": "official_train_frozen",
+    "fit_rows": "all_7608_with_endpoint_masks",
+    "parameter_selection_after_freeze": false,
+    "inhouse_feature_only_transform": true,
+    "chemprop_checkpoint_source": "last_checkpoint_at_frozen_epoch",
+    "selection_validation_used": false
+  },
+  "resources": {
+    "gpu_ids": [0, 1, 2, 3],
+    "cpu_cores_per_worker": 2,
+    "maximum_training_cpu_cores": 8,
+    "blas_threads": 1,
+    "automatic_stage_transition": false
+  }
+}

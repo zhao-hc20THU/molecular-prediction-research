@@ -1,0 +1,5 @@
+group,neutral_label,protonated_label,stereochemistry,neutral_smiles,terminal_n_zero_based,predicted_pkaH,model
+A,2,2-H+,E,CN(C)C/C=C/C(=O)Nc1ccc2ccc(S(=O)(=O)NC3(C)CC3)cc2n1,24,7.92,MolGpKa
+A,2,2-H+,Z,CN(C)C/C=C\C(=O)Nc1ccc2ccc(S(=O)(=O)NC3(C)CC3)cc2n1,24,7.92,MolGpKa
+B,6,6-H+,E,CN(C)C/C=C/C(=O)Nc1cc2cc(S(=O)(=O)NC3(C)CC3)ccc2s1,23,7.83,MolGpKa
+B,6,6-H+,Z,CN(C)C/C=C\C(=O)Nc1cc2cc(S(=O)(=O)NC3(C)CC3)ccc2s1,23,7.83,MolGpKa

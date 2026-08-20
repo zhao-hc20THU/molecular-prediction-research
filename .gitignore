@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Build and package artifacts
+build/
+dist/
+*.egg-info/
+
+# Local data and model outputs
+data/raw/
+data/private/
+runs/
+outputs/
+checkpoints/
+models/
+*.ckpt
+*.pt
+*.pth
+*.pkl
+*.joblib
+
+# Quantum-chemistry outputs
+*.chk
+*.fchk
+*.wfn
+*.wfx
+*.cube
+*.gbw
+*.rwf
+*.log
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key

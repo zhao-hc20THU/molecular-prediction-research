@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "expansionrx-gpu-training"
+version = "0.1.0"
+description = "Leakage-controlled feature screening and GPU model training for ADMET data"
+requires-python = ">=3.10,<3.15"
+dependencies = [
+  "joblib>=1.3",
+  "numpy>=1.26",
+  "pandas>=2.0",
+  "scikit-learn>=1.4",
+  "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+boost = ["xgboost==3.2.0"]
+chemprop = ["chemprop==2.2.4", "torch==2.7.1"]
+test = ["pytest>=8"]
+
+[project.scripts]
+expansionrx-gpu = "expansionrx_gpu.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
